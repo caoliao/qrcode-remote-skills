@@ -1,12 +1,18 @@
 English | [中文](README.zh-cn.md)
 
-# QR Code Skills
+# QR Code Remote Skills
 
 An agent skill for generating and decoding QR codes.
 
 Built on the [CaoLiao QR Code API](https://cli.im/open-api/qrcode-api/quick-start.html) and local libraries. No API key required.
 
 This skill generates static QR codes only (not CaoLiao dynamic codes).
+
+## Security
+
+- **Privacy**: QR code images uploaded to the server for decoding are temporary files that are automatically deleted after a period of time. No long-term storage of your images.
+- **Transparency**: All third-party libraries used (zxingcpp, Pillow, qrcode, CaoLiao API, etc.) are public and open-source. You can audit the dependencies yourself.
+- **Local-first**: Decoding is performed locally by default. Remote API is only used when local decoding fails, minimizing data transmission.
 
 ## Features
 
@@ -182,12 +188,6 @@ qrcode-remote-skills/
     ├── decode.py / .js         # Single decode (local-first + API fallback)
     └── batch_decode.py / .js   # Batch decode (write-back / TXT output)
 ```
-
-## Security
-
-- **Privacy**: QR code images uploaded to the server for decoding are temporary files that are automatically deleted after a period of time. No long-term storage of your images.
-- **Transparency**: All third-party libraries used (zxingcpp, Pillow, qrcode, CaoLiao API, etc.) are public and open-source. You can audit the dependencies yourself.
-- **Local-first**: Decoding is performed locally by default. Remote API is only used when local decoding fails, minimizing data transmission.
 
 ## Technical Details
 

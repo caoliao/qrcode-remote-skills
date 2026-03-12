@@ -1,12 +1,18 @@
 [English](README.md) | 中文
 
-# QR Code Skills
+# QR Code Remote Skills
 
 为 Agent 赋予二维码生成与解码能力的 Skill 合集。
 
 基于[草料二维码开放 API](https://cli.im/open-api/qrcode-api/quick-start.html) 和本地库，无需 API Key。
 
 本 skills 不生成草料活码，生成的二维码是静态码。
+
+## 安全声明
+
+- **隐私保护**：上传到服务端解码的二维码图片均为临时文件，过一段时间后会自动删除，不会长期存储，保障用户隐私。
+- **依赖透明**：本 skill 使用的第三方库（zxingcpp、Pillow、qrcode、草料 API 等）均为公开、开源的第三方库，可自行审查。
+- **本地优先**：解码优先在本地完成，仅在本地失败时才调用远程 API，减少数据传输。
 
 ## 功能概览
 
@@ -181,12 +187,6 @@ qrcode-remote-skills/
     ├── decode.py / .js         # 单个解码（本地优先 + API 回退）
     └── batch_decode.py / .js   # 批量解码（回写原文件 / 输出 TXT）
 ```
-
-## 安全声明
-
-- **隐私保护**：上传到服务端解码的二维码图片均为临时文件，过一段时间后会自动删除，不会长期存储，保障用户隐私。
-- **依赖透明**：本 skill 使用的第三方库（zxingcpp、Pillow、qrcode、草料 API 等）均为公开、开源的第三方库，可自行审查。
-- **本地优先**：解码优先在本地完成，仅在本地失败时才调用远程 API，减少数据传输。
 
 ## 技术说明
 

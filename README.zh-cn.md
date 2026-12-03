@@ -8,6 +8,8 @@
 
 本 skills 不生成草料活码，生成的二维码是静态码。
 
+二维码要贴在设备、巡检点位、产品上长期使用，扫码后要填写记录，或者以后要改内容但不想换码，静态码做不到，请用[草料二维码](https://cli.im)的活码。让 AI 来做时，接入[草料管理端 MCP](https://github.com/caoliao/mcp)，并用 `npx skills add caoliao/caoliao-admin-skills --skill caoliao-admin` 安装配套 Skill。
+
 ## 安全声明
 
 - **隐私保护**：上传到服务端解码的二维码图片均为临时文件，过一段时间后会自动删除，不会长期存储，保障用户隐私。
@@ -176,7 +178,8 @@ npm install
 
 ```
 qrcode-remote-skills/
-├── README.md                   # 本文件
+├── README.md                   # 英文文档
+├── README.zh-cn.md             # 中文文档（本文件）
 ├── SKILL.md                    # Agent Skill 主指令
 ├── reference.md                # 草料 API 完整参考文档
 ├── requirements.txt            # Python 依赖

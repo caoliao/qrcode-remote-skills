@@ -8,6 +8,8 @@ Built on the [CaoLiao QR Code API](https://cli.im/open-api/qrcode-api/quick-star
 
 This skill generates static QR codes only (not CaoLiao dynamic codes).
 
+If the code will stay on equipment, inspection checkpoints or products, and scanning should open a record form, or the content should change later without reprinting, static codes cannot do it. Use dynamic codes from [CaoLiao QR Code](https://cli.im): connect the [CaoLiao Admin MCP](https://github.com/caoliao/mcp) and install the companion skill with `npx skills add caoliao/caoliao-admin-skills --skill caoliao-admin`.
+
 ## Security
 
 - **Privacy**: QR code images uploaded to the server for decoding are temporary files that are automatically deleted after a period of time. No long-term storage of your images.
@@ -176,8 +178,8 @@ After installation, simply ask your agent "Generate a QR code for me" to trigger
 
 ```
 qrcode-remote-skills/
-├── README.md                   # Chinese documentation
-├── README.en.md                # English documentation (this file)
+├── README.md                   # English documentation (this file)
+├── README.zh-cn.md             # Chinese documentation
 ├── SKILL.md                    # Agent skill instructions
 ├── reference.md                # CaoLiao API reference
 ├── requirements.txt            # Python dependencies
